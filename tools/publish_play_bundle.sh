@@ -5,7 +5,7 @@
 # Usage: publish_play_bundle.sh [<dir>]      (default Z:/WaCa)
 set -e
 D="${1:-/z/WaCa}"; T=/c/Projects/WarriorCats-Mod/tools; S=/c/Projects/WarriorCats-Mod/install-split
-O="$D/WaCa-mods-play-$(date +%Y%m%d-%H%M)"
+O="$D/WaCa-mods-play-$(date +%Y%m%d-%H%M%S)"
 [ -e "$O" ] && { echo "$O exists"; exit 1; }
 sh $T/assemble_test_bundle.sh "$O" | tail -1
 # PLAY, not test: WaCa Hunting at its release defaults - the test switches (hunting by chance: ~20% for an apprentice;
