@@ -9,14 +9,15 @@ What it does:
 - installs UE4SS (the mod loader) if the game doesn't have it - an existing UE4SS is left as it is;
 - moves the old all-in-one WaCa ModKit aside if it's still there (nothing is deleted);
 - installs / updates all seven mods, Core first: WaCa Core, Keybinds & Mouse, Looks, Clan Life, Hunting, Graphics,
-  Cutscenes. It prints each mod's old -> new version.
+  Cutscenes - and the story pack WaCa First Day (a new apprentice's first day: your mentor shows you the territory
+  before the deputy's tasks begin; new cats only). It prints each mod's old -> new version.
 
 Your settings are kept: a setting you changed stays changed after an update, every other setting takes the update's
 default. (The first update by this installer can't tell what you changed yet - it saves your old config folder as
 Mods\<Mod>\config-backup-<time> and says so.) A mod you switched off (removed its enabled.txt) stays off.
 
-Switched on in this build (the release defaults are off): the clan sim (WaCaClanLife\config\clanlife.ini), hunting
-by chance, fishing and fleeing prey (WaCaHunting\config\hunting.ini). The scent trail and StarClan guidance stay off.
+Switched on in this build (the release default is off): the clan sim (WaCaClanLife\config\clanlife.ini). WaCa
+Hunting is at its release defaults: its experimental hunting by chance and fleeing prey are off (hunting.ini).
 
 Not touched: test-only mods from earlier test bundles (WaCaQA, WaCaStoryPackExample) - delete those folders from
 ue4ss\Mods if you don't want them.

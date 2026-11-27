@@ -6,13 +6,16 @@
 set -e
 O="$1"; S=/c/Projects/WarriorCats-Mod/install-split
 [ -n "$O" ] || { echo "usage: $0 <out dir>"; exit 1; }
-for r in Core KeybindsMouse Looks ClanLife Hunting Graphics Cutscenes; do
-  powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Projects\WaCa-$r\tools\package.ps1" >/dev/null
+# (a content-only story pack has no main.lua VERSION line: its VERSION file)
+REPOS="Core KeybindsMouse Looks ClanLife Hunting Graphics Cutscenes FirstDay"
+for r in $REPOS; do
+  V=""; [ -f "/c/Projects/WaCa-$r/VERSION" ] && V="-Version $(tr -d '\r\n' < "/c/Projects/WaCa-$r/VERSION")"
+  powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Projects\WaCa-$r\tools\package.ps1" $V >/dev/null
 done
 mkdir -p "$O/0-Uninstall-old-WaCaModKit"
 cp "$S/uninstall-old.ps1" "$S/uninstall-old.bat" "$O/0-Uninstall-old-WaCaModKit/"
 i=1
-for r in Core KeybindsMouse Looks ClanLife Hunting Graphics Cutscenes; do
+for r in $REPOS; do
   pkg=$(ls -td /c/Projects/WaCa-$r/dist/WaCa-$r-*/ | head -1); p=$(basename "$pkg")
   d="$O/$i-$p"; mkdir -p "$d/files"
   [ -d "$d/files/Wrc" ] && mv "$d/files/Wrc" "$d/files/Wrc.old-$(date +%H%M%S)"

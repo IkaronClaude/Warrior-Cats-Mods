@@ -276,6 +276,19 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         the cat was CREATED (slot -5 saved 19:05:27-50, ~70 NPC saves) and loaded into the world 19:07:41 - not stuck,
         ~2 min of saving + loading; the Back at 19:05:26 came during it. Play build WaCa-mods-play with both fixes.
         OPEN: is ~2 min normal for a new game on the patch (vanilla timing unknown).
+  - [ ] 2026-11-27 operator, first day: no mentor time, straight into 'Hunt for the clan'; the game's own mentor tutorial
+        is a separate level started from the main menu, so a new game had nothing before our duties. Operator: the first
+        day = exploring the territory with the mentor, AS A SEPARATE PACK -> story pack WaCa First Day 0.1.0 (new repo
+        C:/Projects/WaCa-FirstDay, content only: [Start] Tour: 5 @ S:mentor) + Clan Life 0.9.1 (Tour: step from the
+        game's zone triggers sharing the camp zone's letter; the duties wait for a start's steps). VM-untested.
+  - [ ] 2026-11-27 operator: the quest page's Clan tab unreachable with left / right - it took only TriggerR. Now any
+        right past Side Quests (Right, stick, ShoulderR, TriggerR), any left back (Core b8c35c7). VM-untested; a left
+        from ours may land on Main (the game's own left also runs).
+  - [ ] 2026-11-27 operator: rats don't count, no mice to be found, can't finish the hunt. The duty counted only
+        Hunting's HuntCaught (chance on + listed kinds); now the game's own catch (HuntSequenceEnd on WrcPouncePrey, hook
+        installed by Clan Life too; ClanLife 1a92699). Rats = roaming enemies, deliberately not prey. The play build
+        shipped Hunting's TEST switches (chance ~20% for an apprentice + vanishing prey): now its release defaults.
+        OPEN: 'not a single mouse on the map' - 63 prey existed at load (19:07 log); the map may not show prey at all.
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
