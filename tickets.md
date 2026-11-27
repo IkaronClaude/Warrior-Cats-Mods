@@ -256,6 +256,12 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         CHECKER FIXED 2026-11-05: each UFunction gets its own pattern (HookSlot's) - both builds now CONFIRMED for the
         hunt / prey hooks; OnEncounterOverlap = REFLECTION. 1.1's one report is true: no turn function (its own mouse look).
   - [ ] Exit popup ("you will exit the game. Are you sure?"): clicks work, HOVER doesn't.
+  - [ ] 2026-11-27 operator STUCK in the creator: 'F to continue', F did nothing. Our [UIKeys] Button_Y = F rewrote the
+        menu key table (the icon became F) but on the patch the creator's continue no longer takes its key from that
+        table. Button_Y = F + [KeyAliases] SpaceBar = Enter now commented out (WaCa-KeybindsMouse 9faf608; play build
+        Z:/WaCa/WaCa-mods-play-20261127-1900). Operator to confirm Space continues. OPEN: what DOES the patch read the
+        menu keys from (needs the patched paks - Z: has only the exe), and is [KeyAliases] Escape = BackSpace now a
+        double 'back' (the patch has Esc natively) - likely related to the double-click / tab items above.
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
