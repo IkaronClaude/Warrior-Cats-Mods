@@ -17,7 +17,8 @@ default. (The first update by this installer can't tell what you changed yet - i
 Mods\<Mod>\config-backup-<time> and says so.) A mod you switched off (removed its enabled.txt) stays off.
 
 Switched on in this build (the release default is off): the clan sim (WaCaClanLife\config\clanlife.ini). WaCa
-Hunting is at its release defaults: its experimental hunting by chance and fleeing prey are off (hunting.ini).
+Hunting's own defaults are on: hunting by chance, fleeing prey, the wind, fishing (hunting.ini). An apprentice's hunt
+duty counts hunting attempts (every pounce at prey); from warrior on, prey caught.
 
 Not touched: test-only mods from earlier test bundles (WaCaQA, WaCaStoryPackExample) - delete those folders from
 ue4ss\Mods if you don't want them.
