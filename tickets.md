@@ -303,6 +303,12 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         HuntLanded (every landing + outcome), Clan Life counts that (37612d2). Labels now gated on the hook (Hunting
         0fff5cb). OPEN: the 'fights' the operator saw - two unrolled pounces ~19:35 / 19:41 (Decide had no factor for
         their kind - which kind?); ask what opened (a combat screen?) next time.
+        OPERATOR: the mouse (CAUGHT) and the bird (missed) BOTH went into a fight scene. Log: both 'runs off (it noticed
+        your cat)' 0.3 s before the roll = the game's OnCharacterDetected mid-pounce; Hunting's runaway watches it 'post'
+        (after the game - whose detection = charge / fight); SavePlayerExperience ~94 s / ~42 s later = the fights' ends.
+        OPEN P1: why detected during the pounce (the game turns detection off for the walk - suspect our wind, on by
+        default now, or the patch) and stop the fight (pre-hook the detection during a pounce?). Instrumented (Hunting:
+        'A FIGHT STARTED n s after X detected your cat'). Needs the PATCHED game on the VM (the operator's Paks on Z:).
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
