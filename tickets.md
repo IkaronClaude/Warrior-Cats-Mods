@@ -270,6 +270,12 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         WaCa-mods-play-20261127-1909); the log line says whether the axes were found. NOT verified on the patch (VM =
         old build). Operator to retest; if the black screen recurs: UE4SS.log + WaCaNative.log (Looks' name box
         swallows the confirm keys on that screen - next suspect).
+        OPERATOR LOGS 19:02-19:07 (Z:/WaCa/UE4SS.log, the build BEFORE the fix): no 'game handles the mouse' line
+        (confirms the check missed); one click on a NAME = Looks 'name done' (the game's mouse focus read as our box -
+        FIXED WaCa-Looks, focus counts only on the box) + our menu-mouse Enter + Looks' 'still up - pressing Enter' ->
+        the cat was CREATED (slot -5 saved 19:05:27-50, ~70 NPC saves) and loaded into the world 19:07:41 - not stuck,
+        ~2 min of saving + loading; the Back at 19:05:26 came during it. Play build WaCa-mods-play with both fixes.
+        OPEN: is ~2 min normal for a new game on the patch (vanilla timing unknown).
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
