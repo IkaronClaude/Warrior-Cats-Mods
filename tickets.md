@@ -309,6 +309,14 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         OPEN P1: why detected during the pounce (the game turns detection off for the walk - suspect our wind, on by
         default now, or the patch) and stop the fight (pre-hook the detection during a pounce?). Instrumented (Hunting:
         'A FIGHT STARTED n s after X detected your cat'). Needs the PATCHED game on the VM (the operator's Paks on Z:).
+        ROOT CAUSE FOUND: Core's 'skip the game's charge' hook was installed only from a NEW WrcPouncePrey - field mice /
+        birds are WrcRoamingEnemy and already in the world, so it never installed (no '[prey] detection reaction' line):
+        every detection ran the game's charge = fight. Fixed: hooked per implementation from both classes at world-up
+        (Core c5048a1, Hunting 5163387), only NoFight kinds skip it (rats charge), and NO reaction from the leap to the
+        landing (operator: detection during the pounce WALK is deliberate - loud ground - but no animal reacts in
+        0.3 s). Clan Life's prey check was the same class mistake -> by creature kind ([Hunt] PreyKinds, 83444a1).
+        The operator copied the 11-22 game (exe 183,333,960) onto Z:; Steamless NoStub rebuilt (old one kept as
+        Wrc-Win64-Shipping-NoStub-20261024.exe); check_hooks: 7/7 resolve, hunt/prey CONFIRMED. VM boot test pending.
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
