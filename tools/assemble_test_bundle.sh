@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the per-mod install folders for an operator test (Z:/WaCa/WaCa-mods-test-<date>): each repo's package
 # (tools/package.ps1) under <n>-<Repo>-<version>/files, with install-split's install.bat / install.ps1, the
-# uninstall-old folder, install-all.bat and README.txt; the test switches on (the clan sim; hunting by chance, fishing, fleeing).
+# uninstall-old folder, install-all.bat and README.txt; the test switch on (the clan sim).
 # Usage: assemble_test_bundle.sh <out dir>
 set -e
 O="$1"; S=/c/Projects/WarriorCats-Mod/install-split
@@ -37,9 +37,6 @@ for f in "$U"/ue4ss/Mods/*; do [ "$(basename "$f")" = WaCaModKit ] || cp -r "$f"
 sed -i '/^WaCaModKit *:/d' "$B/mods.txt"
 M="Wrc/Binaries/Win64/ue4ss/Mods"
 sed -i 's/^On = 0$/On = 1/' "$O"/4-WaCa-ClanLife-*/files/$M/WaCaClanLife/config/clanlife.ini
-# (hunting by chance, fishing, fleeing on - NOT the scent trail or the StarClan guidance: the game has both, ours were
-# ugly - operator 2026-10-30)
-H=$(ls "$O"/5-WaCa-Hunting-*/files/$M/WaCaHunting/config/hunting.ini)
-sed -i -E 's/^(On|Flee) *= *0\s*$/\1 = 1/' "$H"
-awk '/^\[Guidance\]/{g=1} g&&/^On *=/{$0="On = 0";g=0} {print}' "$H" > "$H.tmp" && mv "$H.tmp" "$H"
+# (WaCa Hunting: its own defaults - hunting by chance, fishing, fleeing on since 0.9.0; the wind / scent trail / guidance
+# experimental and off. The everything-on bundle turns those on itself: all_on.py)
 echo "bundle in $O"
