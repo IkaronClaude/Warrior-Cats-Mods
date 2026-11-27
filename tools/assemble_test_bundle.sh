@@ -22,6 +22,16 @@ for r in Core KeybindsMouse Looks ClanLife Hunting Graphics Cutscenes; do
   i=$((i+1))
 done
 cp "$S/install-all.bat" "$S/README.txt" "$O/"
+# UE4SS (the mod loader), installed by install.ps1 only when the game has none: our build of UE4SS (the same commit as
+# the Nexus "UE4SS For Warrior Cats"), from the last all-in-one ModKit package, without that ModKit
+U=/c/Projects/WarriorCats-Mod/dist/WaCaModKit-0.6.0/files/Wrc/Binaries/Win64
+mkdir -p "$O/ue4ss-base/Wrc/Binaries/Win64"
+B="$O/ue4ss-base/Wrc/Binaries/Win64/ue4ss/Mods"
+mkdir -p "$B"
+cp "$U/dwmapi.dll" "$O/ue4ss-base/Wrc/Binaries/Win64/"
+for f in "$U"/ue4ss/*; do [ "$(basename "$f")" = Mods ] || cp -r "$f" "$B/../"; done
+for f in "$U"/ue4ss/Mods/*; do [ "$(basename "$f")" = WaCaModKit ] || cp -r "$f" "$B/"; done
+sed -i '/^WaCaModKit *:/d' "$B/mods.txt"
 M="Wrc/Binaries/Win64/ue4ss/Mods"
 sed -i 's/^On = 0$/On = 1/' "$O"/4-WaCa-ClanLife-*/files/$M/WaCaClanLife/config/clanlife.ini
 # (hunting by chance, fishing, fleeing on - NOT the scent trail or the StarClan guidance: the game has both, ours were
