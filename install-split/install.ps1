@@ -251,8 +251,12 @@ foreach ($mod in $newMods) {
         }
     }
     $newVersion = ""
-    $m = Select-String -Path (Join-Path $dst "Scripts\main.lua") -Pattern 'local VERSION = "([^"]+)"' -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($m) { $newVersion = $m.Matches[0].Groups[1].Value }
+    # (a content-only story pack has no Scripts\main.lua - no version line to show)
+    $newMain = Join-Path $dst "Scripts\main.lua"
+    if (Test-Path $newMain) {
+        $m = Select-String -Path $newMain -Pattern 'local VERSION = "([^"]+)"' | Select-Object -First 1
+        if ($m) { $newVersion = $m.Matches[0].Groups[1].Value }
+    }
     if (-not $existed -or -not $oldVersion) { Write-Host "Installed $($mod.Name) $newVersion" -ForegroundColor Green }
     elseif ($oldVersion -eq $newVersion) { Write-Host "$($mod.Name) $newVersion - already this version, reinstalled" -ForegroundColor Green }
     else { Write-Host "Updated $($mod.Name) $oldVersion -> $newVersion" -ForegroundColor Green }
