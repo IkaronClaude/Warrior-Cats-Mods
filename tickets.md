@@ -297,6 +297,12 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         one starts no fight'; a miss = it runs off). Hooks were CONFIRMED on the 11-02 exe (check_hooks 11-05) - the
         operator's game may be newer (1.2). NEEDS the operator's UE4SS.log + WaCaNative.log right after it happens
         ([hunt] / [prey] lines: rolled? landed? overlap hooked?) and, if the exe changed, a copy on Z: to re-run check_hooks.
+        LOGS READ (19:20-19:59, exe 183,319,112 = the 11-02 build): every hook took; mouse 22% rolled 12 CAUGHT (counted
+        1 of 2), bird 22% rolled 85 MISSED + 'runs off' - no fight in the log after it; the label is honest. Found: the
+        hunted sequence also ends after a miss / a pounce that never landed, and HuntPounce's leap is '0' -> Core 1.2.0
+        HuntLanded (every landing + outcome), Clan Life counts that (37612d2). Labels now gated on the hook (Hunting
+        0fff5cb). OPEN: the 'fights' the operator saw - two unrolled pounces ~19:35 / 19:41 (Decide had no factor for
+        their kind - which kind?); ask what opened (a combat screen?) next time.
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
