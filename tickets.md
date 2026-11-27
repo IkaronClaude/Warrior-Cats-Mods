@@ -1337,6 +1337,9 @@ lived-in, and you'll naturally form bonds"). Builds on 4 / 8 / 9 / 15:
         unfilled line - its fix is one text.ini line each once seen.
 
 ## P2: Depth, presentation
+- [ ] **P2 WIND INDICATOR on screen** (operator 2026-11-27: the wind is unfair without a visual - 'once we have visuals
+      for it it can become core hunting mechanic'): show where the wind blows from (a HUD arrow / the compass / leaves
+      drifting) - then [Wind] On = 1 by default in WaCa Hunting. Off by default until then (Hunting 41d34db).
 - [ ] **Gatherings** (operator 2026-10-28, big feature; mostly GROUNDWORK + modding tools now - it ties into the story
       WAITING ON THE OPERATOR: the story beats (the groundwork, travel, other Clans, the stay-behind raid are built + VM-verified).
       rework). Every N days (the story defines it) the leader picks who goes to the Gathering. Both outcomes are story:
