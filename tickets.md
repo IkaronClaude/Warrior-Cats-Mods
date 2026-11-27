@@ -262,6 +262,14 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         Z:/WaCa/WaCa-mods-play-20261127-1900). Operator to confirm Space continues. OPEN: what DOES the patch read the
         menu keys from (needs the patched paks - Z: has only the exe), and is [KeyAliases] Escape = BackSpace now a
         double 'back' (the patch has Esc natively) - likely related to the double-click / tab items above.
+  - [ ] 2026-11-27 operator, creator on the patch: Back from the name screen -> black screen, loading icons ~30 s later,
+        stuck; the wheel steps the grid's SELECTION; colour swatches need a double click, hover doesn't preview, a click
+        doesn't apply. All = WaCa's menu mouse running on top of the game's (its 'game has the mouse' check - the
+        Player_Mouse_Camera axes - MISSED the operator's build; the Escape -> BackSpace alias is live only with that
+        layer = a double back). Now opt-in: [Mouse] MenuMouse = 0 default (WaCa-KeybindsMouse f5032c0, play build
+        WaCa-mods-play-20261127-1909); the log line says whether the axes were found. NOT verified on the patch (VM =
+        old build). Operator to retest; if the black screen recurs: UE4SS.log + WaCaNative.log (Looks' name box
+        swallows the confirm keys on that screen - next suspect).
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
