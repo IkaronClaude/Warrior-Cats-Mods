@@ -289,6 +289,9 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         installed by Clan Life too; ClanLife 1a92699). Rats = roaming enemies, deliberately not prey. The play build
         shipped Hunting's TEST switches (chance ~20% for an apprentice + vanishing prey): now its release defaults.
         OPEN: 'not a single mouse on the map' - 63 prey existed at load (19:07 log); the map may not show prey at all.
+        THEN (operator): the experimental hunting IS the mod's draw -> Hunting 0.9.0: chance, flee, wind, fishing ON by
+        default (trails / guidance off); an apprentice's hunt counts ATTEMPTS ([Hunt] AttemptsUpTo = Apprentice, ClanLife
+        c2b42f9), warriors+ prey. Play build 20261127-195137. VM-untested.
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
