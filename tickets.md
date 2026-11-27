@@ -317,6 +317,10 @@ filled names + A1 speakers, Newcomer as S:<role>, SetPackDay.
         0.3 s). Clan Life's prey check was the same class mistake -> by creature kind ([Hunt] PreyKinds, 83444a1).
         The operator copied the 11-22 game (exe 183,333,960) onto Z:; Steamless NoStub rebuilt (old one kept as
         Wrc-Win64-Shipping-NoStub-20261024.exe); check_hooks: 7/7 resolve, hunt/prey CONFIRMED. VM boot test pending.
+        VM BOOT 20:22 (11-22 game): FOUND a release bug - WaCa.VERSION in Mods/shared/WaCa still 1.1.0 while Core said
+        1.2.0: Clan Life 0.9.1 refused to start ('mixed install') - fixed ba4bf45, build 20261127-203736. The game then
+        died of memory (LowLevelFatalError GenericPlatformMemory.cpp:269) - commit free 3.6 GB, vmmemWSL (Docker) holds
+        19.8 GB. A VM run of the patched game needs WSL stopped for it (operator's call - their Docker stacks).
 - [ ] **Operator play-test 2026-11-04 (the everything-on bundle Z:/WaCa/WaCa-mods-alltest-20261104; logs
       Z:/WaCa/UE4SS.log + WaCaNative.log 20:39-20:42)**
   - [x] P1 Hunting's role question (a Clan Life Choice) popped up on Select Your Cat, "before a save is even loaded":
